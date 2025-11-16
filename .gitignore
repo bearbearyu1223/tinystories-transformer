@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Weights & Biases (if used)
+wandb/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Training-generated files (large)
+# Data directories
+data/
+data_quicktest/
+data_test/
+
+# Model checkpoints
+checkpoints/
+checkpoints_quicktest/
+checkpoints_test/
+
+# Tokenizers
+tokenizer/
+tokenizer_quickest/
+tokenizer_test/
+
+# Logs
+logs/
+
+# Cached tokenized data
+*.npy
+
+# Training visualizations (optional - uncomment to exclude)
+# *.png
