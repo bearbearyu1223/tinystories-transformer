@@ -28,13 +28,14 @@ train-transformer = "train_transformer:main"
 check-device = "check_device:main"
 generate-text = "generate_text:main"
 visualize-training = "visualize_training:main"
+setup-data = "setup_data:main"
 
 [build-system]
 requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-py-modules = ["train_transformer", "check_device", "generate_text", "visualize_training"]
+py-modules = ["train_transformer", "check_device", "generate_text", "visualize_training", "setup_data"]
 
 [tool.setuptools.packages.find]
 include = ["cs336_basics"]

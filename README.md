@@ -37,6 +37,23 @@ uv sync
 uv run check-device
 ```
 
+### Download Dataset
+
+Download and prepare the TinyStories dataset with all configurations:
+
+```bash
+# Download full dataset and create sampled versions
+uv run setup-data
+```
+
+This will:
+- Download the full TinyStories dataset (~2.1GB train, ~21MB validation)
+- Create `data/` directory with the full dataset
+- Create `data_quicktest/` with 10K train lines (for quick testing)
+- Create `data_test/` with 50K train lines (for development)
+
+**Note**: The full download takes a few minutes. If you already have the data, the script will skip existing files.
+
 ### Training a Model
 
 ```bash
@@ -333,6 +350,8 @@ tinystories-transformer/
 ├── train_transformer.py    # Training script
 ├── generate_text.py        # Text generation script
 ├── check_device.py         # GPU detection utility
+├── setup_data.py           # Dataset download and setup script
+├── visualize_training.py   # Training visualization generator
 ├── config_quicktest.json   # Ultra-fast test config
 ├── config_test.json        # Development test config
 ├── config_tinystories.json # Full training config
@@ -358,11 +377,16 @@ tinystories-transformer/
 ├── checkpoints/            # Full training checkpoints
 ├── checkpoints_quicktest/  # Quick test checkpoints
 ├── checkpoints_test/       # Dev test checkpoints
-├── logs/                   # Training logs
-│   ├── quicktest_training.log
-│   ├── test_training.log
-│   └── tinystories_training.log
+├── logs/                   # Training logs (timestamped)
+│   ├── quicktest_training_YYYYMMDD_HHMMSS.log
+│   ├── test_training_YYYYMMDD_HHMMSS.log
+│   └── tinystories_training_YYYYMMDD_HHMMSS.log
+├── training_comparison.png         # Cross-config training comparison
+├── quicktest_training_progress.png # Quicktest detailed metrics
+├── test_training_progress.png      # Test detailed metrics
+├── tinystories_training_progress.png # Full training detailed metrics
 ├── GENERATION_GUIDE.md     # Detailed generation guide
+├── TRAINING_ANALYSIS.md    # Comprehensive training analysis
 └── README.md               # This file
 ```
 
